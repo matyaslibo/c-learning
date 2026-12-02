@@ -1,26 +1,26 @@
-# BMI kalkulačka
+# BMI Calculator
 
-Tento projekt je jednoduchá konzolová aplikace v jazyce C. Uživatel zadá hmotnost a výšku, program z těchto údajů vypočítá BMI a zobrazí výsledek.
+This project is a simple console application written in C. The user enters their weight and height, and the program calculates and displays their BMI.
 
-## Jak se BMI počítá
+## How BMI is calculated
 
 ```text
-BMI = hmotnost (kg) / výška (m)²
+BMI = weight (kg) / height (m)²
 ```
 
-Výšku je potřeba zadávat v metrech. BMI je pouze orientační ukazatel, nikoli lékařská diagnóza.
+Height must be entered in meters. BMI is only a general indicator, not a medical diagnosis.
 
-## Co se na programu naučit
+## What you can learn from this program
 
-- **Proměnné a datové typy:** Uchovávají zadanou hmotnost, výšku a výsledek. Pro výpočty s desetinnými místy je potřeba vhodný typ, například `float` nebo `double`.
-- **Vstup a výstup:** Funkce jako `printf` zobrazují otázky a výsledky, zatímco `scanf` načítá údaje z klávesnice. Návratovou hodnotu načítání je dobré kontrolovat, abychom poznali neplatný vstup.
-- **Funkce:** Rozdělení programu na menší úkoly, například načtení údajů, výpočet a zobrazení výsledku, zlepšuje čitelnost. Každou část lze snáze pochopit, opravit i znovu použít.
-- **Kontrola hodnot:** Výška a hmotnost musí být kladné. Ověření vstupu brání nesmyslnému výpočtu nebo dělení nulou.
+- **Variables and data types:** These store the entered weight, height, and result. Calculations involving decimal values require an appropriate type, such as `float` or `double`.
+- **Input and output:** Functions such as `printf` display prompts and results, while `scanf` reads input from the keyboard. It is a good idea to check the return value to detect invalid input.
+- **Functions:** Breaking the program into smaller tasks, such as reading input, calculating, and displaying the result, improves readability. Each part is easier to understand, fix, and reuse.
+- **Input validation:** Height and weight must be positive. Validating input prevents meaningless calculations or division by zero.
 
-## Proč čistit vstupní buffer
+## Why clear the input buffer
 
-Při použití `scanf` mohou ve vstupním bufferu zůstat znaky, které program nepřečetl — často například konec řádku po stisknutí Enteru. Následující čtení pak může tento zbytek zpracovat místo nového vstupu. Pomocná funkce na vyprázdnění bufferu soustředí toto řešení na jedno místo, takže se kód nemusí opakovat.
+When using `scanf`, characters that the program did not read may remain in the input buffer—for example, the newline after pressing Enter. The next read may then process these leftover characters instead of new input. A helper function that clears the buffer keeps this solution in one place and avoids repeating code.
 
-Při čištění je nutné číst až do konce řádku a počítat také s koncem vstupu (`EOF`). Čištění bufferu však samo o sobě neověří, že uživatel zadal platné číslo. Pro spolehlivější načítání lze přečíst celý řádek pomocí `fgets` a následně ho převést a zkontrolovat.
+When clearing the buffer, read until the end of the line and also account for the end of input (`EOF`). Clearing the buffer alone does not verify that the user entered a valid number. For more reliable input, read the entire line using `fgets`, then convert and validate it.
 
-Podrobnosti o konkrétním pořadí příkazů a názvech funkcí jsou v souboru `main.c`.
+Details about the specific order of statements and function names are in `main.c`.
