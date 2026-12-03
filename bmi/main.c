@@ -87,18 +87,41 @@ void printResult(float height, float weight, float bmi) {
 }
 
 int main(void) {
-    int age = getAge();
+    int option;
+    int count=0;
+    float averageBMI=0;
 
-    if (age < AGE_LIMIT) {
-        printf("Age is too low to calculate a reliable BMI.\n"
-               "The program will exit.\n");
-        return 1;
-    }
+    do {
+        count++;
 
-    float height = getHeight();
-    float weight = getWeight();
+        int age = getAge();
 
-    float bmi = calculateBMI(weight, height);
+        if (age < AGE_LIMIT) {
+            printf("Age is too low to calculate a reliable BMI.\n"
+                   "The program will exit.\n");
+            return 1;
+        }
 
-    printResult(height, weight, bmi);
+        float height = getHeight();
+        float weight = getWeight();
+        float bmi = calculateBMI(weight, height);
+        averageBMI+=bmi;
+
+        printResult(height, weight, bmi);
+
+        do {
+    printf("\nDo you want to calculate another BMI? (1: Yes | 0: No):");
+    scanf("%d", &option);
+
+        if (clearBuffer() > 0 || option > 1 || option < 0) {
+            printf("Invalid symbol.\n");
+            option = -1;
+        }
+        } while (option < 0 || option > 1);
+    } while (option == 1);
+
+        printf("There was %d calculations and their average BMI is %.2f.\n", count, averageBMI / (float)count);
+        printf("The program will exit.\n");
+
+    return 0;
 }
